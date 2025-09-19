@@ -1,0 +1,44 @@
+{
+  "hosting": {
+    "public": ".",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**",
+      "**/*.py",
+      "testsprite_tests/**",
+      "finance-mobile/**",
+      "docs/**",
+      "requirements*.txt",
+      "Procfile",
+      "runtime.txt",
+      "app.json",
+      ".env*"
+    ],
+    "rewrites": [
+      {
+        "source": "/api/**",
+        "function": "backend"
+      },
+      {
+        "source": "**",
+        "destination": "/index.html"
+      }
+    ],
+    "headers": [
+      {
+        "source": "**/*.@(js|css)",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "max-age=31536000"
+          }
+        ]
+      }
+    ]
+  },
+  "functions": {
+    "source": "functions",
+    "runtime": "python39"
+  }
+}
