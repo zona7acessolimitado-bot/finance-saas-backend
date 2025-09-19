@@ -1,0 +1,31 @@
+{
+  "name": "finance-app",
+  "version": "2.0.0",
+  "description": "Aplicação web de controle financeiro pessoal com Firebase, Stripe e IA",
+  "main": "finance.html",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "serve": "firebase serve",
+    "deploy": "firebase deploy",
+    "deploy:hosting": "firebase deploy --only hosting",
+    "deploy:functions": "firebase deploy --only functions",
+    "deploy:firestore": "firebase deploy --only firestore",
+    "emulator": "firebase emulators:start",
+    "build:mobile": "cd finance-mobile && cordova build android"
+  },
+  "keywords": [
+    "finance",
+    "spa",
+    "firebase",
+    "stripe",
+    "ai",
+    "personal-finance",
+    "mobile",
+    "cordova"
+  ],
+  "author": "Finance App Team",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

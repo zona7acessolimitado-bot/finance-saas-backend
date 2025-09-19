@@ -1,0 +1,25 @@
+{
+  "name": "Finance SaaS App",
+  "description": "Sistema de gestão financeira pessoal com autenticação JWT",
+  "repository": "https://github.com/your-username/finance-saas",
+  "logo": "https://cdn.jsdelivr.net/npm/heroicons@1.0.6/outline/currency-dollar.svg",
+  "keywords": ["flask", "finance", "saas", "jwt", "api"],
+  "image": "heroku/python",
+  "env": {
+    "FLASK_ENV": {
+      "description": "Flask environment",
+      "value": "production"
+    }
+  },
+  "formation": {
+    "web": {
+      "quantity": 1,
+      "size": "eco"
+    }
+  },
+  "buildpacks": [
+    {
+      "url": "heroku/python"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "status": "commited",
+  "type": "backend",
+  "scope": "codebase",
+  "localEndpoint": "http://localhost:8000",
+  "backendAuthType": "basic token",
+  "backendUsername": "franciscoprodutos92@gmail.com",
+  "backendPassword": "123456",
+  "executionArgs": {
+    "projectName": "FINANCE",
+    "projectPath": "C:\\Users\\galax\\OneDrive\\Documentos\\FINANCE",
+    "testIds": [],
+    "additionalInstruction": "Executar testes após correções de autenticação - usuário de teste criado, problemas de hash de senha resolvidos e endpoints protegidos funcionando corretamente",
+    "envs": {
+      "API_KEY": "sk-user-RS62aB1xx-cTSiWEgwj39iIJp5h7JBcXlOV0a_Lso9xMoY6X5AQgXEUrFhp_CgRe03Aigp3J6JUPJvCA8Fz2E0Kwid1domMY08aqs9nJAO5F_mIZZr3kfJV51iYVd1i6ATM"
+    }
+  },
+  "proxy": "http://84d6824c-090a-49c0-9b71-8b1c95ecd8be:sO4Yu9Qo8hInpMg1Ei42M21jOefFnI01@tun.testsprite.com:8080"
+}

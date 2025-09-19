@@ -1,0 +1,599 @@
+[
+  {
+    "id": "TC001",
+    "title": "User Registration Success",
+    "description": "Verify that a user can register with valid email, display name, and strong password successfully.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to the registration page."
+      },
+      {
+        "type": "action",
+        "description": "Enter a valid email, display name, and strong password."
+      },
+      {
+        "type": "action",
+        "description": "Submit the registration form."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the system returns 201 status indicating user created successfully and a confirmation email is sent."
+      }
+    ]
+  },
+  {
+    "id": "TC002",
+    "title": "User Registration Duplicate Email",
+    "description": "Verify the system handles user registration with an already registered email gracefully.",
+    "category": "error handling",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to the registration page."
+      },
+      {
+        "type": "action",
+        "description": "Enter an email that is already registered along with other valid data."
+      },
+      {
+        "type": "action",
+        "description": "Submit the registration form."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the system returns 409 conflict status with appropriate error message."
+      }
+    ]
+  },
+  {
+    "id": "TC003",
+    "title": "User Login Success",
+    "description": "Verify that a registered user can log in with correct email and password.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to the login page."
+      },
+      {
+        "type": "action",
+        "description": "Enter registered email and correct password."
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the system returns 200 status and user is redirected to personal dashboard."
+      }
+    ]
+  },
+  {
+    "id": "TC004",
+    "title": "User Login Failure with Invalid Credentials",
+    "description": "Verify login fails with invalid email or password and returns appropriate error.",
+    "category": "error handling",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to the login page."
+      },
+      {
+        "type": "action",
+        "description": "Enter invalid email or incorrect password."
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the system returns 401 unauthorized status with relevant error message."
+      }
+    ]
+  },
+  {
+    "id": "TC005",
+    "title": "Password Reset Request",
+    "description": "Verify password reset request is processed and reset email is sent to valid registered email.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to password reset page."
+      },
+      {
+        "type": "action",
+        "description": "Enter registered email and submit request."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify system returns 200 response and sends password reset email."
+      }
+    ]
+  },
+  {
+    "id": "TC006",
+    "title": "Dashboard Data Display",
+    "description": "Verify dashboard loads with correct real-time financial data including total balance, summaries, and graphical charts.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Login as a valid user with existing financial data."
+      },
+      {
+        "type": "action",
+        "description": "Navigate to the main dashboard page."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify total balance, income, expenses summary values are accurate and charts render correctly with visual data."
+      }
+    ]
+  },
+  {
+    "id": "TC007",
+    "title": "Create New Bank Account",
+    "description": "Verify that users can create a new bank account with required fields such as name, type, and initial balance.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Login to the system."
+      },
+      {
+        "type": "action",
+        "description": "Navigate to accounts management page."
+      },
+      {
+        "type": "action",
+        "description": "Fill out new account form with valid name, type from allowed options, and optional balance."
+      },
+      {
+        "type": "action",
+        "description": "Submit the form."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the account is saved with 201 success status and appears in accounts list."
+      }
+    ]
+  },
+  {
+    "id": "TC008",
+    "title": "Update Bank Account Details",
+    "description": "Verify users can update existing bank account details successfully and changes are persisted.",
+    "category": "functional",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Login and navigate to accounts page."
+      },
+      {
+        "type": "action",
+        "description": "Select an existing account and open edit form."
+      },
+      {
+        "type": "action",
+        "description": "Modify fields such as name or balance."
+      },
+      {
+        "type": "action",
+        "description": "Save changes."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify updated data is persisted and returned 200 success response."
+      }
+    ]
+  },
+  {
+    "id": "TC009",
+    "title": "Delete Bank Account",
+    "description": "Verify users can delete a bank account and it no longer appears in the accounts list.",
+    "category": "functional",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Login and navigate to accounts management."
+      },
+      {
+        "type": "action",
+        "description": "Select an account to delete and confirm deletion."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify account is removed and system returns 200 status."
+      }
+    ]
+  },
+  {
+    "id": "TC010",
+    "title": "Add New Transaction",
+    "description": "Verify user can add a new transaction with required fields: amount, description, type (income/expense), category, account, date.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Login and navigate to transaction management."
+      },
+      {
+        "type": "action",
+        "description": "Fill in transaction form with valid data."
+      },
+      {
+        "type": "action",
+        "description": "Submit to create new transaction."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify transaction is created successfully with 201 status and visible in transaction list."
+      }
+    ]
+  },
+  {
+    "id": "TC011",
+    "title": "Edit Existing Transaction",
+    "description": "Verify user can edit details of an existing transaction and changes are saved.",
+    "category": "functional",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Login and navigate to transactions list."
+      },
+      {
+        "type": "action",
+        "description": "Select a transaction and open edit form."
+      },
+      {
+        "type": "action",
+        "description": "Modify transaction details and save."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify updated details are saved and 200 success is returned."
+      }
+    ]
+  },
+  {
+    "id": "TC012",
+    "title": "Delete Transaction",
+    "description": "Verify user can delete a transaction and it is removed from the list.",
+    "category": "functional",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to transactions page."
+      },
+      {
+        "type": "action",
+        "description": "Select a transaction and delete."
+      },
+      {
+        "type": "assertion",
+        "description": "Confirm transaction is deleted and 200 OK status returned."
+      }
+    ]
+  },
+  {
+    "id": "TC013",
+    "title": "Filter Transactions by Type",
+    "description": "Verify transactions can be filtered by type (income or expense) correctly.",
+    "category": "functional",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to transactions page."
+      },
+      {
+        "type": "action",
+        "description": "Apply filter for 'income' transactions."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify only income transactions are displayed."
+      },
+      {
+        "type": "action",
+        "description": "Apply filter for 'expense' transactions."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify only expense transactions are displayed."
+      }
+    ]
+  },
+  {
+    "id": "TC014",
+    "title": "Create Custom Category",
+    "description": "Verify user can create a new transaction category with custom name, icon, and color.",
+    "category": "functional",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to categories management page."
+      },
+      {
+        "type": "action",
+        "description": "Fill in new category form with name, icon, and color."
+      },
+      {
+        "type": "action",
+        "description": "Submit to create category."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify category is created and appears in the categories list."
+      }
+    ]
+  },
+  {
+    "id": "TC015",
+    "title": "Edit Transaction Category",
+    "description": "Verify user can update existing category properties like name, icon, and color successfully.",
+    "category": "functional",
+    "priority": "Low",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Select an existing category and open edit form."
+      },
+      {
+        "type": "action",
+        "description": "Modify attributes and save changes."
+      },
+      {
+        "type": "assertion",
+        "description": "Confirm updated details are persisted with 200 status."
+      }
+    ]
+  },
+  {
+    "id": "TC016",
+    "title": "Delete Transaction Category",
+    "description": "Verify user can delete a category and it is removed from the list and any dependency handling is correct.",
+    "category": "functional",
+    "priority": "Low",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Select a category to delete."
+      },
+      {
+        "type": "action",
+        "description": "Confirm deletion."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify category is removed and system handles linked transactions accordingly."
+      }
+    ]
+  },
+  {
+    "id": "TC017",
+    "title": "Premium Features Access for Subscribers",
+    "description": "Verify that premium features are accessible only to users with active subscription after payment via Stripe.",
+    "category": "security",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Login as non-subscribed user and attempt to access premium features."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify access is denied with appropriate message."
+      },
+      {
+        "type": "action",
+        "description": "Complete subscription purchase via Stripe."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify access to premium features granted after successful payment."
+      }
+    ]
+  },
+  {
+    "id": "TC018",
+    "title": "Stripe Payment Integration Success",
+    "description": "Verify Stripe integration correctly processes premium subscription payments and updates user status.",
+    "category": "integration",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Start checkout and enter valid payment information for subscription via Stripe."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify Stripe returns success and user subscription status updated accordingly."
+      }
+    ]
+  },
+  {
+    "id": "TC019",
+    "title": "AI Automatic Categorization Accuracy",
+    "description": "Verify that Google Gemini AI integration correctly categorizes transactions based on description and historical data.",
+    "category": "functional",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Add new transaction with description and amount."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify AI automatically assigns appropriate category matching transaction context."
+      },
+      {
+        "type": "action",
+        "description": "Add transaction with ambiguous description."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify AI categorizes correctly or flags for manual review."
+      }
+    ]
+  },
+  {
+    "id": "TC020",
+    "title": "Mobile App Offline Functionality",
+    "description": "Verify the mobile application supports offline mode to view data and queue transactions to sync later.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Launch mobile app and turn off network connectivity."
+      },
+      {
+        "type": "action",
+        "description": "Access cached dashboard and accounts data."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify data is displayed correctly even when offline."
+      },
+      {
+        "type": "action",
+        "description": "Add new transaction while offline."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify transaction queues locally without error."
+      },
+      {
+        "type": "action",
+        "description": "Restore network connectivity."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify queued transactions sync to backend successfully."
+      }
+    ]
+  },
+  {
+    "id": "TC021",
+    "title": "Mobile App Push Notifications",
+    "description": "Verify that the mobile app receives and displays push notifications for alerts and reminders.",
+    "category": "functional",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Subscribe user to notification service on mobile app."
+      },
+      {
+        "type": "action",
+        "description": "Trigger alert or reminder notification from backend."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify push notification appears on the device promptly."
+      }
+    ]
+  },
+  {
+    "id": "TC022",
+    "title": "Data Security and Privacy Compliance",
+    "description": "Verify that all sensitive user data is encrypted in transit and at rest, complying with LGPD privacy requirements.",
+    "category": "security",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Intercept API communication to verify use of HTTPS."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify all communications are secured with TLS encryption."
+      },
+      {
+        "type": "action",
+        "description": "Verify sensitive fields such as passwords and financial data are encrypted in database."
+      },
+      {
+        "type": "assertion",
+        "description": "Confirm data encryption at rest and access control enforcement."
+      }
+    ]
+  },
+  {
+    "id": "TC023",
+    "title": "Concurrent Transactions Update Consistency",
+    "description": "Verify system correctly handles concurrent transaction additions and updates without data loss or race conditions.",
+    "category": "functional",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Simultaneously submit multiple transaction creation requests for the same account."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify all transactions are recorded correctly and account balance updates maintain consistency."
+      }
+    ]
+  },
+  {
+    "id": "TC024",
+    "title": "User Interface Responsiveness on Multiple Devices",
+    "description": "Verify that web app UI layout and elements respond properly and remain usable on desktop, tablet, and mobile viewport sizes.",
+    "category": "ui",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Access web application on desktop, tablet, and mobile browsers."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify dashboard, forms, and charts adapt layout and remain functional without overlap or clipping."
+      }
+    ]
+  },
+  {
+    "id": "TC025",
+    "title": "Error Handling on Invalid API Input",
+    "description": "Verify API endpoints return proper error messages and status codes when invalid or incomplete data is submitted.",
+    "category": "error handling",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Submit API requests to create accounts, transactions, categories with missing required fields."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify API returns 400 bad request with descriptive error messages."
+      },
+      {
+        "type": "action",
+        "description": "Submit API requests with invalid data types (e.g., string where number expected)."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify API rejects request with appropriate validation error."
+      }
+    ]
+  }
+]

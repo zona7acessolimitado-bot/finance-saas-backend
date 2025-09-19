@@ -1,0 +1,33 @@
+{
+  "name": "com.finance.app",
+  "displayName": "Finanças",
+  "version": "2.0.0",
+  "description": "Aplicação mobile de controle financeiro pessoal - Assuma o controle da sua vida financeira",
+  "main": "index.js",
+  "scripts": {
+    "build": "cordova build android",
+    "build:release": "cordova build android --release",
+    "run": "cordova run android",
+    "emulate": "cordova emulate android",
+    "prepare": "cordova prepare",
+    "platform:add": "cordova platform add android",
+    "platform:remove": "cordova platform remove android",
+    "plugin:add": "cordova plugin add",
+    "plugin:remove": "cordova plugin remove",
+    "requirements": "cordova requirements"
+  },
+  "keywords": [
+    "finance",
+    "mobile",
+    "cordova",
+    "android",
+    "personal-finance",
+    "firebase",
+    "stripe"
+  ],
+  "author": "Finance App Team",
+  "license": "MIT",
+  "devDependencies": {
+    "cordova-android": "^14.0.1"
+  }
+}

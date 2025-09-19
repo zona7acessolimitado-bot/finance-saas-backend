@@ -1,0 +1,52 @@
+[
+  {
+    "id": "TC001",
+    "title": "test_user_registration_with_valid_data",
+    "description": "Verify that a new user can successfully register with valid email, password, and displayName, and receives a 201 status code."
+  },
+  {
+    "id": "TC002",
+    "title": "test_user_registration_with_existing_email",
+    "description": "Verify that attempting to register with an email that already exists returns a 409 conflict error."
+  },
+  {
+    "id": "TC003",
+    "title": "test_user_login_with_valid_credentials",
+    "description": "Verify that a user can log in successfully with valid email and password, receiving a 200 status code."
+  },
+  {
+    "id": "TC004",
+    "title": "test_user_login_with_invalid_credentials",
+    "description": "Verify that login attempt with invalid email or password returns a 401 unauthorized error."
+  },
+  {
+    "id": "TC005",
+    "title": "test_password_reset_request_with_valid_email",
+    "description": "Verify that a password reset request with a valid registered email returns a 200 status code and sends a reset email."
+  },
+  {
+    "id": "TC006",
+    "title": "test_create_account_with_valid_data",
+    "description": "Verify that a new bank account can be created with valid name and type, returning a 201 status code."
+  },
+  {
+    "id": "TC007",
+    "title": "test_update_account_with_valid_id",
+    "description": "Verify that updating an existing account with a valid account_id returns a 200 status code and updates the account details."
+  },
+  {
+    "id": "TC008",
+    "title": "test_delete_account_with_valid_id",
+    "description": "Verify that deleting an existing account with a valid account_id returns a 200 status code and removes the account."
+  },
+  {
+    "id": "TC009",
+    "title": "test_create_transaction_with_valid_data",
+    "description": "Verify that a new financial transaction can be created with all required fields and returns a 201 status code."
+  },
+  {
+    "id": "TC010",
+    "title": "test_get_dashboard_health_status",
+    "description": "Verify that the system health check endpoint returns a 200 status code with correct status and counts of users, accounts, transactions, and categories."
+  }
+]
